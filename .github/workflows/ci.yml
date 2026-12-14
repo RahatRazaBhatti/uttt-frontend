@@ -1,0 +1,33 @@
+name: Frontend CI
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      # The browser tests need Group 8's backend. Set a repository variable
+      # BACKEND_REPO (for example your-org/uttt-backend) to turn them on.
+      - uses: actions/checkout@v4
+        if: ${{ vars.BACKEND_REPO != '' }}
+        with:
+          repository: ${{ vars.BACKEND_REPO }}
+          path: backend
+      - name: Start the backend
+        if: ${{ vars.BACKEND_REPO != '' }}
+        run: |
+          cd backend && npm ci
+          nohup npm start > backend.log 2>&1 &
+          sleep 8
+      - if: ${{ vars.BACKEND_REPO != '' }}
+        run: npx playwright install --with-deps chromium
+      - if: ${{ vars.BACKEND_REPO != '' }}
+        run: npm run test:e2e
