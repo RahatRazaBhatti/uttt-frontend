@@ -1,0 +1,2 @@
+{ "name": "Ultimate Tic-Tac-Toe", "short_name": "Ultimate TTT", "start_url": "/", "display": "standalone", "background_color": "#F8ECDD", "theme_color": "#F8ECDD",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
