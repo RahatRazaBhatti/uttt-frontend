@@ -1,0 +1,39 @@
+{
+  "name": "uttt-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ultimate Tic Tac Toe frontend (Group 4): React app that talks to the Group 8 API",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "cross-env SINGLE=1 VITE_OFFLINE_ONLY=1 vite build --outDir dist-single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "scorecard": "tsx tools/scorecard.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.1.0",
+    "@fontsource/atkinson-hyperlegible": "^5.1.0",
+    "@uttt/engine": "file:vendor/uttt-engine-1.0.0.tgz",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.0.0"
+  }
+}
